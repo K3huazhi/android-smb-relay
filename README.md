@@ -2,6 +2,12 @@
 
 把一台 **Android 15–17 / arm64 / Root** 手机变成局域网 SMB 文件服务器。模块自带 Samba `smbd`、Go 守护进程 `asrd`、静态中文 WebUI 和客户端快捷挂载脚本，**不需要安装 Android App，也不需要 Termux**。
 
+> **项目状态：暂停维护（2026-11-27）。**  
+> 代码、构建、WebUI、文档和 0.1.3 发布包保留在仓库中，供以后恢复或参考。  
+> 研发思路与踩坑记录：[docs/project-retrospective.md](docs/project-retrospective.md)  
+> 文档索引：[docs/README.md](docs/README.md)  
+> 最新发布：[releases/android-smb-relay-0.1.3.zip](releases/android-smb-relay-0.1.3.zip)
+
 > **当前默认是匿名 SMB + 整个内部存储可读写。** 这是按使用者要求提供的“局域网直接连接”模式：同一局域网内任何人都可以在不输入账号密码的情况下读写 `/storage/emulated/0`。**请只在可信局域网使用**，详见 [安全说明](#9-安全说明)。WebUI 默认不启用登录认证。
 
 - 版本：0.1.3
@@ -340,7 +346,7 @@ bash build/build.sh
 | 现象 | 处理 |
 | --- | --- |
 | WebUI 打不开 | 确认手机 IP、8080 端口、WebUI 未关闭；`smbctl status` |
-| 安卓客户端挂载报 `SMB2_CREATE ... 0xC000020C` | 0.1.0 的打包漏了 `libexec/samba/samba-dcerpcd`，客户端枚举共享（IPC$/srvsvc）就会断连；升级到 0.1.1 重装并重启 |
+| 安卓客户端挂载报 `SMB2_CREATE ... 0xC000020C` | 0.1.0 的打包漏了 `libexec/samba/samba-dcerpcd`，客户端枚举共享（IPC$/srvsvc）就会断连；升级到 0.1.3 重装并重启 |
 | 445 被占用 | 关闭其他 SMB/Samba；改 `smb.port`（Windows 需 445 才能直接 `\\IP`） |
 | Windows 拒绝匿名 | 管理员运行 `tools/windows-allow-guest.ps1`，再访问 |
 | Windows 提示凭据 | 清除旧连接 `net use * /delete /y`，再打开 `\\IP\Internal` |
